@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-181617-2482-LeastPrimeExceedsLeastTotientInputAtDensityOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fc7d6c314f7a5eebf104853c780f6682f50b95f7a973d245828cc6b593e30b70",
+      "source": {
+        "revision": "af66ae7caa1848ad25c48d0e553ab7c6a91fbc2b",
+        "path": "README.md",
+        "sha256": "0ebbf987fa265a0ab78f992598a37707f79f28ae859715280b4b89d7fa962d7e",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed p. 91, Section 9 (Miscellaneous Problems). First question in the totient paragraph following the definition of the two minima.",
+        "prior_credit": "David Turturean’s September 2026 manuscript gives a negative answer in Corollary 1.2 via the positive lower density of equality in Theorem 1.1. The accompanying Lean development uses ten literature assumptions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the set $\\{n\\ge 1 : m_n<p_n\\}$ have natural density one?\n\n> Is it true that for almost all $n$, $s_n>m_n$?",
+          "title": "Erdős Problem 456 on strict inequality at natural density one for the least prime and totient divisibility minima",
+          "value": "Measures whether the least prime in the residue class exceeds the first input whose totient is divisible by the modulus on a set of natural density one."
+        },
+        "zh": {
+          "statement": "满足 $m_n<p_n$ 的正整数 $n$ 所成集合的自然密度是否为一？\n\n> Is it true that for almost all $n$, $s_n>m_n$?",
+          "title": "埃尔德什第 456 题：最小同余素数严格超过欧拉函数整除最小输入的自然密度",
+          "value": "刻画同余类最小素数严格超过欧拉函数值可被模数整除的最小输入，对正整数模数而言是否具有自然密度一。"
+        }
+      }
+    }
+  }
 }
