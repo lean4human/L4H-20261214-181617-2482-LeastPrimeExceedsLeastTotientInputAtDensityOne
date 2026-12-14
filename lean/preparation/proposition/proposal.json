@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the set $\\{n\\ge 1 : m_n<p_n\\}$ have natural density one?\n\n> Is it true that for almost all $n$, $s_n>m_n$?\n\n## Source or original work\n\nPaul Erdős and Ronald L. Graham, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L’Enseignement Mathématique 28 (1980). Printed p. 91, Section 9 (Miscellaneous Problems). First question in the totient paragraph following the definition of the two minima.\n\n## Definitions and assumptions\n\nLet $n$ be a positive integer and let $\\varphi$ be Euler’s totient function. Write $m_n=\\min\\{m\\ge 1 : n\\mid\\varphi(m)\\}$. Let $p_n$ be the least prime congruent to $1$ modulo $n$. A set $A$ of positive integers has natural density one if $\\lim_{N\\to\\infty}\\#\\{1\\le n\\le N : n\\in A\\}/N=1$. In the original quotation, $s_n$ denotes $p_n$. Dirichlet’s theorem guarantees the existence of $p_n$, and $n\\mid\\varphi(p_n)$ guarantees the existence of $m_n$.",
+      "id": "strict-density-one",
+      "lean_fragment": "noncomputable def p (n : ℕ) : ℕ :=\n  sInf { k | k.Prime ∧ k ≡ 1 [MOD n] }\n\nnoncomputable def m (n : ℕ) : ℕ :=\n  sInf { k | 0 < k ∧ n ∣ totient k }\n\ndef wishpool_target_prop : Prop :=\n    Tendsto (fun N ↦ (count (fun n ↦ m n < p n) N : ℝ) / (N : ℝ)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff278902a17fcbcad6e95672c0b0678e911cc5c1",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the strict comparison holds on a set of natural density one among positive moduli.",
+      "credit": "Paul Erdős and Ronald Graham posed this question in their monograph. David Turturean later gave a negative answer using a positive lower density of equality.",
+      "motivation": "The two minima describe the first occurrence of the same divisibility condition, once through a prime and once through a totient value.",
+      "statement": "Does the set $\\{n\\ge 1 : m_n<p_n\\}$ have natural density one?\n\n> Is it true that for almost all $n$, $s_n>m_n$?",
+      "title": "Erdős Problem 456 on strict inequality at natural density one for the least prime and totient divisibility minima"
+    },
+    "zh": {
+      "contribution": "命题询问严格比较成立的正整数模数是否占自然密度一。",
+      "credit": "Paul Erdős 与 Ronald Graham 在专著中提出此问。David Turturean 后来利用等值集合的正下自然密度给出否定答案。",
+      "motivation": "同一个整除条件可以通过寻找同余素数满足，也可以直接在欧拉函数值中寻找它的首个出现位置。",
+      "statement": "满足 $m_n<p_n$ 的正整数 $n$ 所成集合的自然密度是否为一？\n\n> Is it true that for almost all $n$, $s_n>m_n$?",
+      "title": "埃尔德什第 456 题：最小同余素数严格超过欧拉函数整除最小输入的自然密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-181617-2482-LeastPrimeExceedsLeastTotientInputAtDensityOne",
+  "review_scope": {
+    "boundary_cases": "模数一给出整除最小输入一和同余最小素数二，模数二时两者都是三。Lean 里的零模数和截断端点只造成有界计数差。截断零时的实数除法取值由趋于无穷的极限忽略。",
+    "correspondence": {
+      "conclusion": "原文的 s_n 严格大于 m_n 与冻结目标的 m n < p n 同义。把计数转换为实数再除以截断值所得的比例趋于一就是题问。趋于一的失败足以否证，等值的正下密度给出充分的否证方式。",
+      "correspondence": "对正模数，Dirichlet 给出同余素数，其欧拉函数值是该素数的前驱，故两个最小值存在且整除最小输入至多等于同余最小素数。小于的计数与等号的计数在正整数内互补。等号计数若最终至少为某个正比例，小于计数的比例最终至多为一减去该比例，故 Lean 所写极限不成立。",
+      "definitions": "p 取满足素性及模 n 同余一的候选的自然数下确界。m 取所有正输入中使 n 整除 totient 值的候选的下确界。两非空候选族在自然数中的下确界均是最小元。",
+      "hypotheses": "原题模数和欧拉函数输入取正整数。Lean 的 m 显式限制输入为正，Dirichlet 使每个正模数的 p 有候选，素数的欧拉函数值使同一素数成为 m 的候选。目标自身无额外假设。",
+      "reviewer": "site-review-Ktr2DaLDnmVZRvWuGTXOT4LA9thXfsiHyZWc5ots3XY",
+      "scope": "该条匹配 Paul Erdős 与 Ronald Graham 专著中欧拉函数段首问。Er79e 提供早期无穷多次的背景，David Turturean 定理 1.1 和推论 1.2给后续书面否证，站内验收由正式 CI 决定。",
+      "source_statement": "ErGr80 印刷第 91 页的欧拉函数段先给出两个最小值，随后第一问的完整范围是正模数上的严格比较能否达到自然密度一。肯定结论对应冻结极限，否定结论对应同一极限的否定。后续定理用等值集合正下密度否定该极限。比值增长和素数唯一前像在原段各有独立问句。"
+    },
+    "dependencies": "冻结文件使用 Mathlib 的素性、自然数同余、欧拉函数、下确界、自然数计数和实数滤子极限。后续书面结果的分析估计及配套 Lean 的十项文献公理未进入冻结目标。",
+    "domains": "Tendsto 在 atTop 上对自然数截断取极限。每个截断的局部计数遍历零起、上端不含的自然数，正整数闭端写法至多相差两个端点，除以截断后误差趋于零。",
+    "nonvacuity": "每个正模数都对应两个已定义的候选最小值。严格成立与取等号在最小模数附近均有实例，极限实际检验所有充分大截断上的比例。",
+    "preparer": "site-publication-ff278902a17fcbcad6e95672c0b0678e911cc5c1",
+    "reviewer": "site-review-Ktr2DaLDnmVZRvWuGTXOT4LA9thXfsiHyZWc5ots3XY",
+    "source_sha256": "d76dda6f529ccbcb3bc2c3e883ad9e9478bda1f7337a61a7567a69d5c5db88d0",
+    "target_digest": "fc7d6c314f7a5eebf104853c780f6682f50b95f7a973d245828cc6b593e30b70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed p. 91, Section 9 (Miscellaneous Problems). First question in the totient paragraph following the definition of the two minima.",
+    "path": "README.md",
+    "prior_credit": "David Turturean’s September 2026 manuscript gives a negative answer in Corollary 1.2 via the positive lower density of equality in Theorem 1.1. The accompanying Lean development uses ten literature assumptions.",
+    "revision": "ff278902a17fcbcad6e95672c0b0678e911cc5c1",
+    "sha256": "d76dda6f529ccbcb3bc2c3e883ad9e9478bda1f7337a61a7567a69d5c5db88d0"
+  },
+  "source_digest": "d76dda6f529ccbcb3bc2c3e883ad9e9478bda1f7337a61a7567a69d5c5db88d0",
+  "sources": {
+    "README.md": {
+      "sha256": "d76dda6f529ccbcb3bc2c3e883ad9e9478bda1f7337a61a7567a69d5c5db88d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Nat Filter\nopen scoped Topology Classical\n\nnoncomputable def p (n : ℕ) : ℕ :=\n  sInf { k | k.Prime ∧ k ≡ 1 [MOD n] }\n\nnoncomputable def m (n : ℕ) : ℕ :=\n  sInf { k | 0 < k ∧ n ∣ totient k }\n\ndef wishpool_target_prop : Prop :=\n    Tendsto (fun N ↦ (count (fun n ↦ m n < p n) N : ℝ) / (N : ℝ)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "fc7d6c314f7a5eebf104853c780f6682f50b95f7a973d245828cc6b593e30b70"
+  },
+  "target_id": "proposition"
+}

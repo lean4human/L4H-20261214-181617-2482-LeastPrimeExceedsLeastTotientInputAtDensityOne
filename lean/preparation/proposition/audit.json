@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "模数一给出整除最小输入一和同余最小素数二，模数二时两者都是三。Lean 里的零模数和截断端点只造成有界计数差。截断零时的实数除法取值由趋于无穷的极限忽略。",
+      "clause": "strict-density-one",
+      "conclusion": "原文的 s_n 严格大于 m_n 与冻结目标的 m n < p n 同义。把计数转换为实数再除以截断值所得的比例趋于一就是题问。趋于一的失败足以否证，等值的正下密度给出充分的否证方式。",
+      "definitions": "p 取满足素性及模 n 同余一的候选的自然数下确界。m 取所有正输入中使 n 整除 totient 值的候选的下确界。两非空候选族在自然数中的下确界均是最小元。",
+      "dependencies": "冻结文件使用 Mathlib 的素性、自然数同余、欧拉函数、下确界、自然数计数和实数滤子极限。后续书面结果的分析估计及配套 Lean 的十项文献公理未进入冻结目标。",
+      "hypotheses": "原题模数和欧拉函数输入取正整数。Lean 的 m 显式限制输入为正，Dirichlet 使每个正模数的 p 有候选，素数的欧拉函数值使同一素数成为 m 的候选。目标自身无额外假设。",
+      "nonvacuity": "每个正模数都对应两个已定义的候选最小值。严格成立与取等号在最小模数附近均有实例，极限实际检验所有充分大截断上的比例。",
+      "quantifiers": "Tendsto 在 atTop 上对自然数截断取极限。每个截断的局部计数遍历零起、上端不含的自然数，正整数闭端写法至多相差两个端点，除以截断后误差趋于零。",
+      "scope_and_credit": "该条匹配 Paul Erdős 与 Ronald Graham 专著中欧拉函数段首问。Er79e 提供早期无穷多次的背景，David Turturean 定理 1.1 和推论 1.2给后续书面否证，站内验收由正式 CI 决定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b22a69b9fc357faaefa2b9a5fa7aabb920c0a91ae685d79bcc738dbe6b6ec19f",
+  "repository": "lean4human/L4H-20261214-181617-2482-LeastPrimeExceedsLeastTotientInputAtDensityOne",
+  "reviewer_operation": "site-review-Ktr2DaLDnmVZRvWuGTXOT4LA9thXfsiHyZWc5ots3XY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErGr80 印刷第 91 页的欧拉函数段先给出两个最小值，随后第一问的完整范围是正模数上的严格比较能否达到自然密度一。肯定结论对应冻结极限，否定结论对应同一极限的否定。后续定理用等值集合正下密度否定该极限。比值增长和素数唯一前像在原段各有独立问句。",
+  "source_digest": "d76dda6f529ccbcb3bc2c3e883ad9e9478bda1f7337a61a7567a69d5c5db88d0",
+  "target_id": "proposition"
+}
